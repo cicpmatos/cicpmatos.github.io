@@ -1,0 +1,66 @@
+---
+layout: base.njk
+---
+<section class="v2-hero case-hero">
+  <div class="container">
+    <a href="/cases/" class="back-link">← Todos os cases</a>
+    <p class="section-label">CASE PROFISSIONAL</p>
+    <h1>{{ title }}<span>.</span></h1>
+    <p class="v2-lede">{{ description }}</p>
+    <div class="case-facts">
+      <div><span>ÁREA</span><strong>{{ area }}</strong></div>
+      <div><span>MINHA ATUAÇÃO</span><strong>{{ role }}</strong></div>
+    </div>
+    <div class="case-technologies" aria-label="Tecnologias utilizadas">
+      {% for technology in technologies %}<span>{{ technology }}</span>{% endfor %}
+    </div>
+  </div>
+</section>
+<section class="section case-story">
+  <div class="container">
+    <article class="v2-article">
+      {% if image %}
+      <figure class="post-cover">
+        <img src="{{ image }}" alt="{{ image_alt }}" loading="lazy">
+      </figure>
+      {% endif %}
+      {% if before_steps and after_steps %}
+      <figure class="case-architecture" aria-labelledby="architecture-caption">
+        <figcaption id="architecture-caption">
+          <span class="v2-kicker">ARQUITETURA CONCEITUAL</span>
+          <h2>Antes e depois</h2>
+          <p>Representação simplificada das etapas. Não inclui informações internas de sistemas ou ambientes corporativos.</p>
+        </figcaption>
+        <div class="case-architecture-grid">
+          <div class="case-architecture-lane case-before">
+            <h3><span class="case-lane-dot"></span> Antes</h3>
+            <ol class="case-flow">
+              {% for step in before_steps %}<li>{{ step }}</li>{% endfor %}
+            </ol>
+          </div>
+          <div class="case-architecture-lane case-after">
+            <h3><span class="case-lane-dot"></span> Depois</h3>
+            <ol class="case-flow">
+              {% for step in after_steps %}<li>{{ step }}</li>{% endfor %}
+            </ol>
+          </div>
+        </div>
+      </figure>
+      {% endif %}
+      {{ content | safe }}
+      {% if links and links.length %}
+      <aside class="v2-highlight" aria-label="Materiais de apoio">
+        <h2>Materiais relacionados</h2>
+        <ul>{% for link in links %}<li><a href="{{ link.url }}" rel="noopener noreferrer" target="_blank">{{ link.label }}</a></li>{% endfor %}</ul>
+      </aside>
+      {% endif %}
+      <aside class="case-editorial-note">
+        <strong>Sobre este registro</strong>
+        <p>Descrição de caráter profissional e ilustrativo. Dados pessoais, credenciais, regras internas e detalhes operacionais não são publicados.</p>
+      </aside>
+    </article>
+  </div>
+</section>
+<section class="v2-outro"><div class="container">
+  <a href="/cases/">← Conhecer outros cases</a>
+</div></section>
