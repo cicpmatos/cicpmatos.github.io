@@ -41,7 +41,12 @@ assert.match(article, /RemoverNulos/);
 assert.match(article, /Sigla País/);
 assert.match(article, /api\.worldbank\.org/);
 const sitemap = await readFile('_site/sitemap.xml', 'utf8');
-for (const file of ['index.html', 'tecnologias/index.html', 'videos/index.html', 'publicacoes/index.html', 'artigos/index.html', 'alem-dos-dados/index.html', 'artigos/integracao-apis-xadrez.html']) {
+const casePage = await readFile('_site/cases/reestruturacao-arquitetura-portfolio.html', 'utf8');
+assert.match(casePage, /Arquitetura conceitual|ARQUITETURA CONCEITUAL/);
+assert.match(casePage, /Power Automate/);
+assert.match(casePage, /Antes e depois/);
+assert.match(sitemap, /\/cases\/reestruturacao-arquitetura-portfolio\.html/);
+for (const file of ['index.html', 'tecnologias/index.html', 'videos/index.html', 'publicacoes/index.html', 'artigos/index.html', 'alem-dos-dados/index.html', 'artigos/integracao-apis-xadrez.html', 'cases/index.html', 'cases/reestruturacao-arquitetura-portfolio.html']) {
   const html = await readFile(`_site/${file}`, 'utf8');
   const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1] || '';
   assert.equal([...footer.matchAll(/<a href="\/admin\/">Área do autor<\/a>/g)].length, 1, `Acesso do autor ausente ou duplicado: ${file}`);
