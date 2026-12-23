@@ -22,7 +22,7 @@ test('impede sobreposição de templates, endereços inseguros e campos extras',
   for (const key of ['layout', 'permalink', 'tags', 'eleventyComputed', 'template']) {
     assert.throws(() => parseCase(source(`${key}: /index.html\n`)), /não permitido/);
   }
-  for (const slug of ['../index', 'index', 'maiuscula', 'com espaço', 'duplo--hifen']) {
+  for (const slug of ['../index', 'index', 'Maiuscula', 'com espaço', 'duplo--hifen']) {
     assert.throws(() => parseCase(source().replace('exemplo-de-case', slug)), /slug inválido/);
   }
   assert.throws(() => parseCase(source('links: [{label: teste, url: "javascript:alert(1)"}]\n')), /links de apoio/);
