@@ -123,6 +123,69 @@ export function createCmsConfig(authOrigin) {
         ],
       },
       {
+        name: "cases",
+        label: "Cases e soluções",
+        label_singular: "Case",
+        description: "Relatos profissionais com contexto, arquitetura, tecnologias e resultados. Evite informações internas, números restritos e imagens confidenciais. Rascunhos do repositório público podem ser acessados.",
+        folder: "content/cases",
+        create: true,
+        delete: false,
+        extension: "md",
+        format: "frontmatter",
+        slug: "{{fields.slug}}",
+        summary: "{{title}} · {{area}}",
+        sortable_fields: ["title", "date"],
+        fields: [
+          { label: "Título do case", name: "title", widget: "string" },
+          { label: "Resumo", name: "description", widget: "text", hint: "Descreva o problema, a intervenção e a finalidade, sem dados internos." },
+          {
+            label: "Endereço do case", name: "slug", widget: "string",
+            pattern: ["^(?!index$)[a-z0-9]+(?:-[a-z0-9]+)*$", "Use minúsculas sem acento, números e hífens."],
+            hint: "Exemplo: automacao-relatorios-portfolio. Depois de publicar, preserve este endereço."
+          },
+          { label: "Área ou contexto", name: "area", widget: "string", hint: "Exemplo: Governança de TI. Evite nomes de clientes se não tiver autorização." },
+          { label: "Minha atuação", name: "role", widget: "string", hint: "Descreva sua participação efetiva no trabalho." },
+          {
+            label: "Tecnologias usadas", label_singular: "Tecnologia",
+            name: "technologies", widget: "list", allow_add: true,
+            hint: "Liste somente tecnologias realmente utilizadas. Entre 1 e 16."
+          },
+          {
+            label: "Antes: etapas da arquitetura", name: "before_steps",
+            widget: "list", required: false, allow_add: true,
+            hint: "Opcional. Preencha entre 2 e 6 etapas e também o campo Depois para criar um diagrama ilustrativo."
+          },
+          {
+            label: "Depois: etapas da arquitetura", name: "after_steps",
+            widget: "list", required: false, allow_add: true,
+            hint: "Opcional. Preencha entre 2 e 6 etapas. Não coloque sistemas, endereços ou configurações restritas."
+          },
+          {
+            label: "Imagem de capa", name: "image", widget: "image", required: false, choose_url: false,
+            media_library: { config: { max_file_size: 5242880 } },
+            hint: "Opcional. JPG, PNG, WebP ou GIF de até 5 MB. Use somente imagens autorizadas e sem dados sensíveis."
+          },
+          { label: "Descrição da capa", name: "image_alt", widget: "string", required: false },
+          {
+            label: "Data do relato", name: "date", widget: "datetime",
+            format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false,
+            required: false, hint: "Opcional. Não representa a data de conclusão do projeto."
+          },
+          {
+            label: "Referências públicas", name: "links", widget: "list", required: false, default: [],
+            collapsed: true, summary: "{{fields.label}}",
+            fields: [
+              { label: "Nome do link", name: "label", widget: "string" },
+              { label: "URL", name: "url", widget: "string", pattern: ["^https://[^\\s]+$", "Use uma URL HTTPS completa."] }
+            ]
+          },
+          {
+            label: "Relato e imagens", name: "body", widget: "markdown",
+            hint: "Organize em Contexto, Problemas, Arquitetura, Implementação, Ganhos e Aprendizados. Insira imagens com o editor Markdown. HTML inserido no texto não é executado."
+          }
+        ]
+      },
+      {
         name: "videos",
         label: "Vídeos",
         label_singular: "Vídeo",

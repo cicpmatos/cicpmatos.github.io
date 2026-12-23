@@ -1,0 +1,48 @@
+---
+layout: base.njk
+permalink: /cases/index.html
+title: Cases e Soluções
+description: Documentação das soluções profissionais que concebi e implementei, incluindo problemas, arquitetura, tecnologias, decisões e resultados.
+---
+<section class="v2-hero case-index-hero">
+  <div class="container">
+    <a class="back-link" href="/">← Voltar ao início</a>
+    <p class="section-label">EXPERIÊNCIAS PROFISSIONAIS</p>
+    <h1>Cases e <span>soluções.</span></h1>
+    <p class="v2-lede">Mais do que mostrar entregas, quero documentar os problemas que encontrei, as decisões que tomei, as tecnologias utilizadas e o que mudou com cada solução.</p>
+    <div class="v2-leadline"><a href="#lista-cases">Explorar os cases ↓</a></div>
+  </div>
+</section>
+<section class="section" id="lista-cases">
+  <div class="container">
+    <div class="v2-section-heading">
+      <div><p class="section-label">DOCUMENTAÇÃO EM PRÁTICA</p><h2>Do desafio ao resultado.</h2></div>
+      <p>Cada case apresenta contexto, fragilidades, arquitetura, implementação e impactos. Os exemplos omitem informações internas e identificáveis.</p>
+    </div>
+    <div class="v2-grid">
+    {% for item in collections.cases %}
+      <article class="v2-card case-index-card">
+        <span class="v2-kicker">{{ item.data.area }}</span>
+        <h2><a class="post-title" href="{{ item.url }}">{{ item.data.title }}</a></h2>
+        <p>{{ item.data.description }}</p>
+        <div class="v2-label-list">
+          {% for technology in item.data.technologies %}<span>{{ technology }}</span>{% endfor %}
+        </div>
+        <div class="v2-links"><a href="{{ item.url }}">Ler o case completo →</a></div>
+      </article>
+    {% endfor %}
+    </div>
+    {% if not collections.cases.length %}
+    <p class="v2-note">Os primeiros cases estão em preparação.</p>
+    {% endif %}
+  </div>
+</section>
+<section class="section section-dark"><div class="container case-how">
+  <div><p class="section-label">MÉTODO</p><h2>O que documento em cada case.</h2></div>
+  <div class="case-method-grid">
+    <div><strong>01</strong><h3>Contexto</h3><p>O cenário e as necessidades de negócio.</p></div>
+    <div><strong>02</strong><h3>Diagnóstico</h3><p>As fragilidades, restrições e problemas encontrados.</p></div>
+    <div><strong>03</strong><h3>Construção</h3><p>Arquitetura, decisões técnicas e implementação.</p></div>
+    <div><strong>04</strong><h3>Impacto</h3><p>Benefícios alcançados e pontos de evolução.</p></div>
+  </div>
+</div></section>

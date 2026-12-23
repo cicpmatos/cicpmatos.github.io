@@ -4,11 +4,14 @@ eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{% for path in ['/', '/projetos/analise-financeira.html', '/projetos/analise-xadrez.html', '/projetos/analise-condominio.html', '/tecnologias/', '/artigos/', '/videos/', '/publicacoes/', '/alem-dos-dados/'] %}
+{% for path in ['/', '/projetos/analise-financeira.html', '/projetos/analise-xadrez.html', '/projetos/analise-condominio.html', '/tecnologias/', '/artigos/', '/cases/', '/videos/', '/publicacoes/', '/alem-dos-dados/'] %}
   <url><loc>{{ site.url }}{{ path }}</loc></url>
 {% endfor %}
 {% for post in collections.posts %}
   <url><loc>{{ site.url }}{{ post.url }}</loc></url>
+{% endfor %}
+{% for item in collections.cases %}
+  <url><loc>{{ site.url }}{{ item.url }}</loc></url>
 {% endfor %}
 {% for video in collections.videos %}
   <url><loc>{{ site.url }}{{ video.url }}</loc></url>
