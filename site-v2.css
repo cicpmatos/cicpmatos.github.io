@@ -122,3 +122,75 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--v2-focus); outl
 @media (max-width:850px) {
  .site-v2-header .nav a:focus-visible { outline-offset:2px; }
 }
+
+
+/* =========================================================
+   CASES E SOLUÇÕES — extensão do sistema visual existente
+   ========================================================= */
+.case-home-section { background: var(--background); }
+.case-home-layout { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:clamp(30px,6vw,110px); align-items:center; }
+.case-home-layout > div:first-child h2 { max-width:510px; }
+.case-home-intro { color:var(--text-secondary); max-width:545px; font-size:1.06rem; line-height:1.8; margin:22px 0 28px; }
+.case-home-cta { display:inline-flex; align-items:center; justify-content:center; min-height:48px; color:#111; background:var(--yellow); border-radius:5px; padding:10px 18px; font-size:.89rem; font-weight:700; }
+.case-home-cta:hover { background:var(--yellow-hover); }
+.case-featured { background:var(--card); padding:clamp(28px,4vw,50px); border:1px solid var(--border); border-radius:12px; position:relative; overflow:hidden; }
+.case-featured:before { content:""; position:absolute; left:0; top:0; width:100%; height:3px; background:var(--yellow); }
+.case-featured h3 { font-size:clamp(1.65rem,3vw,2.45rem); line-height:1.16; letter-spacing:-.04em; margin:24px 0 18px; }
+.case-featured > p { color:var(--text-secondary); line-height:1.8; margin-bottom:25px; }
+.case-featured .v2-label-list { margin:24px 0; }
+.case-featured > a { color:var(--yellow); font-size:.9rem; font-weight:700; }
+.case-featured > a:hover { text-decoration:underline; text-underline-offset:4px; }
+.case-index-hero { padding-bottom:90px; }
+.case-index-card { min-height:320px; }
+.case-index-card .v2-label-list { padding:4px 0 12px; }
+.case-index-card .v2-links { margin-top:auto; }
+.case-how { display:grid; grid-template-columns:.8fr 1.2fr; gap:clamp(30px,6vw,95px); }
+.case-method-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:25px; }
+.case-method-grid > div { padding:20px 0 10px; border-top:1px solid var(--border); }
+.case-method-grid strong { color:var(--yellow); font-size:.76rem; }
+.case-method-grid h3 { margin:16px 0 10px; font-size:1.25rem; line-height:1.2; }
+.case-method-grid p { font-size:.92rem; line-height:1.7; color:var(--text-secondary); }
+.case-hero { padding-bottom:70px; }
+.case-facts { display:grid; grid-template-columns:1fr 1.3fr; gap:24px; margin:36px 0 18px; max-width:900px; }
+.case-facts > div { border-top:1px solid var(--border); padding-top:15px; }
+.case-facts span { display:block; color:var(--yellow); font-size:.72rem; font-weight:700; letter-spacing:.12em; margin-bottom:10px; }
+.case-facts strong { color:var(--text); font-size:.93rem; line-height:1.5; font-weight:600; }
+.case-technologies { display:flex; flex-wrap:wrap; gap:9px; margin-top:28px; }
+.case-technologies span { display:inline-flex; align-items:center; padding:6px 12px; border:1px solid var(--border); border-radius:40px; color:var(--text-secondary); font-size:.79rem; }
+.case-story { padding-top:55px; }
+.case-architecture { width:100%; margin:0 0 54px; padding:26px; border:1px solid var(--border); border-radius:12px; background:var(--background-secondary); }
+.case-architecture figcaption { margin-bottom:30px; }
+.case-architecture figcaption h2 { margin:10px 0 8px; font-size:clamp(1.6rem,3vw,2.25rem); }
+.case-architecture figcaption p { font-size:.85rem; max-width:640px; color:var(--text-secondary); }
+.case-architecture-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:25px; }
+.case-architecture-lane { min-width:0; }
+.case-architecture-lane h3 { display:flex; align-items:center; gap:9px; font-size:1.04rem; margin-bottom:19px; }
+.case-lane-dot { width:9px; height:9px; border-radius:50%; background:var(--text-secondary); }
+.case-after .case-lane-dot { background:var(--yellow); }
+.case-flow { list-style:none !important; margin:0 !important; padding:0 !important; display:flex; flex-direction:column; gap:21px; counter-reset:step; }
+.case-flow li { display:flex; align-items:center; justify-content:center; text-align:center; min-height:70px; margin:0 !important; border:1px solid #393939; border-radius:8px; padding:18px 15px !important; position:relative; background:#1b1b1b; color:#e6e6e6 !important; font-size:.88rem !important; line-height:1.5 !important; }
+.case-after .case-flow li { border-color:rgba(242,200,17,.53); background:rgba(242,200,17,.07); }
+.case-flow li:not(:last-child)::after { content:"↓"; position:absolute; bottom:-22px; left:50%; transform:translateX(-50%); color:var(--text-secondary); font-size:16px; line-height:20px; }
+.case-after .case-flow li:not(:last-child)::after { color:var(--yellow); }
+.case-editorial-note { border-top:1px solid var(--border); margin-top:60px; padding-top:24px; }
+.case-editorial-note strong { color:var(--text); font-size:.91rem; }
+.case-editorial-note p { margin-top:8px; color:var(--text-secondary); font-size:.85rem; }
+.case-story .v2-article > h2:first-of-type { margin-top:20px; }
+@media(max-width:1100px) {
+  .site-v2-header .nav-toggle { display:inline-flex; align-items:center; gap:8px; margin-left:auto; }
+  .site-v2-header .nav { display:none; position:absolute; top:75px; left:0; width:100%; padding:14px 5% 20px; background:#111; border-bottom:1px solid var(--border); box-shadow:0 15px 28px rgba(0,0,0,.3); flex-direction:column; align-items:stretch; gap:0; }
+  .site-v2-header .nav.is-open { display:flex; }
+  .site-v2-header .nav a { font-size:.95rem; display:block; padding:11px 4px; }
+}
+@media(max-width:850px) {
+  .case-home-layout,.case-how { grid-template-columns:1fr; }
+  .site-v2-header .nav { top:69px; }
+}
+@media(max-width:700px) {
+  .case-facts,.case-architecture-grid { grid-template-columns:1fr; }
+  .case-architecture { padding:18px; }
+  .case-hero { padding-bottom:45px; }
+  .case-method-grid { gap:16px; }
+  .case-story { padding-top:30px; }
+}
+@media(max-width:420px) { .case-method-grid { grid-template-columns:1fr; } }
