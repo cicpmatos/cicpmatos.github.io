@@ -10,6 +10,18 @@ Salvar um rascunho cria uma branch e uma pull request. Revise o texto e confira 
 
 O repositório é público: rascunhos, imagens e histórico de commits podem ser vistos no GitHub antes da publicação no site. Não use esse espaço como armazenamento privado. A senha é informada ao GitHub; nenhuma senha é guardada no site.
 
+## Documentar cases profissionais
+
+A seção **Cases e Soluções** em `/cases/` apresenta relatos de trabalhos reais, com contexto, diagnóstico, arquitetura e resultados. O primeiro exemplo é a reestruturação da arquitetura de dados para Gestão de Portfólio e OKRs.
+
+No painel `/admin/`, escolha **Cases e soluções → Novo Case**. Preencha título, resumo, área, sua atuação e tecnologias utilizadas. O editor aceita texto em Markdown, imagens de capa opcionais, links públicos e imagens no corpo do relato.
+
+O diagrama **Antes e Depois** é opcional. Para exibi-lo, preencha **as duas listas**, cada uma com 2 a 6 etapas. Os passos são apresentados lado a lado em desktop e empilhados no celular. O desenho é ilustrativo, não um mapa dos sistemas internos.
+
+Salve como rascunho, revise e publique pelo fluxo editorial. O case ganha a URL `/cases/{slug}.html`, aparece automaticamente no índice e no sitemap. Novos cases não exigem alterações de código.
+
+**Confidencialidade:** repositório e rascunhos podem ser públicos. Não publique prints de produção, nomes restritos, dados de clientes, credenciais, métricas não verificadas ou documentos corporativos. Use diagramas conceituais e dados de exemplo identificados como fictícios.
+
 ## Publicar vídeos
 
 No painel, escolha **Vídeos → Novo Vídeo**. Preencha título, descrição, endereço, tema e **Link do YouTube**; data e notas em Markdown são opcionais. Não é necessário criar um artigo nem colar HTML. Salve, revise e publique pelo mesmo fluxo editorial.
@@ -57,6 +69,8 @@ Em builds locais sem `CMS_AUTH_ORIGIN`, o site público é gerado normalmente e 
 
 - `content/posts/*.md`: posts editáveis e metadados.
 - `content/videos/*.md`: vídeos editáveis, URL do YouTube e notas opcionais.
+- `content/cases/*.md`: cases editáveis, etapas da arquitetura e relatos em Markdown.
+- `content/cases.njk`: índice automático de cases.
 - `content/_includes/`: modelos compartilhados de página, artigo e cards.
 - `content/artigos.njk`, `content/pessoal.njk`, `content/videos.njk`, `content/sitemap.njk`: índices gerados.
 - `admin/`: painel, configuração pública e guia de publicação.
