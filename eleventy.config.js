@@ -22,6 +22,9 @@ export default function (config) {
     return (Date.parse(b.data.date || '') || 0) - (Date.parse(a.data.date || '') || 0) || a.data.title.localeCompare(b.data.title, 'pt-BR');
   }));
   config.addCollection('personal', api => api.getFilteredByTag('post').filter(post => post.data.category === 'Pessoal').sort((a, b) => (Date.parse(b.data.date || '') || 0) - (Date.parse(a.data.date || '') || 0)));
+  config.addCollection('cases', api => api.getFilteredByTag('case').sort((a, b) =>
+    (Date.parse(b.data.date || '') || 0) - (Date.parse(a.data.date || '') || 0) ||
+    a.data.title.localeCompare(b.data.title, 'pt-BR')));
   config.addCollection('videos', api => api.getFilteredByTag('video').sort((a, b) =>
     (Date.parse(b.data.date || '') || 0) - (Date.parse(a.data.date || '') || 0) || a.data.title.localeCompare(b.data.title, 'pt-BR')));
   config.addFilter('youtubeVideoId', youtubeVideoId);
