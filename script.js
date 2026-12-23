@@ -34,6 +34,6 @@
     });
 
     window.addEventListener("resize", function () {
-        if (window.innerWidth > 850) closeMenu();
+        if (window.innerWidth > 1100) closeMenu();
     });
 })();
