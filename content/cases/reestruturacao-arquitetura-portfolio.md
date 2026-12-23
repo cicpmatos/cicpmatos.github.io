@@ -74,6 +74,14 @@ Só depois de entender todo o cenário, as regras de negócio e as ferramentas d
 
 A abordagem que adotei foi dividir a arquitetura em quatro camadas, cada uma com sua própria responsabilidade: entrada de dados, armazenamento, transformação e consumo analítico. Dessa forma, cada camada passou a ter uma finalidade mais clara, permitindo que as regras de negócio e de tratamento dos dados fossem aplicadas de maneira mais consistente.
 
+### Evolução da arquitetura de dados
+
+A imagem abaixo apresenta uma comparação entre a arquitetura anterior e a solução implementada, destacando a evolução dos processos de entrada, armazenamento, tratamento e consumo analítico dos dados.
+
+![Comparação entre a arquitetura anterior e a nova arquitetura de dados dos OKRs, incluindo Power Apps, Excel, Power Automate, SharePoint, Dataflows e Power BI](/assets/uploads/fluxo-dados-okrs.png)
+
+*Figura 1. Evolução da arquitetura de dados para Gestão de Portfólio de TI.*
+
 ### 1. Consolidar a base operacional
 
 Reorganizei as estruturas de OKRs para reduzir a dependência de listas separadas por área ou período, preservando os relacionamentos entre os objetivos estratégicos e táticos, bem como as dimensões necessárias ao acompanhamento dos resultados.
