@@ -10,6 +10,9 @@ eleventyExcludeFromCollections: true
 {% for post in collections.posts %}
   <url><loc>{{ site.url }}{{ post.url }}</loc></url>
 {% endfor %}
+{% for item in collections.cases %}
+  <url><loc>{{ site.url }}{{ item.url }}</loc></url>
+{% endfor %}
 {% for video in collections.videos %}
   <url><loc>{{ site.url }}{{ video.url }}</loc></url>
 {% endfor %}
