@@ -13,17 +13,6 @@ technologies:
   - Power Automate
   - Excel
   - Office Scripts
-before_steps:
-  - Planilhas e listas segregadas por períodos e áreas
-  - Tratamentos e regras distribuídos entre arquivos e relatórios
-  - Atualizações manuais e consolidações recorrentes
-  - Consumo analítico com maior dependência da origem
-after_steps:
-  - Entrada estruturada por aplicativo ou planilha padronizada
-  - Validação e carga automatizada com registro de ocorrências
-  - Repositório SharePoint consolidado para OKRs
-  - Transformação reutilizável em Power Query e Dataflows
-  - Modelos analíticos e painéis no Power BI
 ---
 
 ## O contexto
