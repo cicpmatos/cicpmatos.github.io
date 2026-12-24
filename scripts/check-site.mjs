@@ -42,9 +42,9 @@ assert.match(article, /Sigla País/);
 assert.match(article, /api\.worldbank\.org/);
 const sitemap = await readFile('_site/sitemap.xml', 'utf8');
 const casePage = await readFile('_site/cases/reestruturacao-arquitetura-portfolio.html', 'utf8');
-assert.match(casePage, /Arquitetura conceitual|ARQUITETURA CONCEITUAL/);
+assert.equal(casePage.match(/<img\b[^>]*\bsrc="\/assets\/uploads\/fluxo-dados-okrs\.png"/g)?.length ?? 0, 1);
 assert.match(casePage, /Power Automate/);
-assert.match(casePage, /Antes e depois/);
+assert.doesNotMatch(casePage, /<figure\b[^>]*\bcase-architecture\b|<h2[^>]*>Antes e depois<\/h2>/i);
 assert.match(sitemap, /\/cases\/reestruturacao-arquitetura-portfolio\.html/);
 for (const file of ['index.html', 'tecnologias/index.html', 'videos/index.html', 'publicacoes/index.html', 'artigos/index.html', 'alem-dos-dados/index.html', 'artigos/integracao-apis-xadrez.html', 'cases/index.html', 'cases/reestruturacao-arquitetura-portfolio.html']) {
   const html = await readFile(`_site/${file}`, 'utf8');
