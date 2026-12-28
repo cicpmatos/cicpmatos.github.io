@@ -27,6 +27,16 @@ export default function (config) {
     a.data.title.localeCompare(b.data.title, 'pt-BR')));
   config.addCollection('videos', api => api.getFilteredByTag('video').sort((a, b) =>
     (Date.parse(b.data.date || '') || 0) - (Date.parse(a.data.date || '') || 0) || a.data.title.localeCompare(b.data.title, 'pt-BR')));
+  config.addFilter('archiveTitle', posts => {
+    const sections = new Set(posts.map(post => post.data.personal_section));
+    return sections.size === 1 && posts[0].data.personal_section || 'Textos pessoais';
+  });
+  // A busca usa palavras distintas do texto, sem as tags HTML e os endereços dos links.
+  config.addFilter('searchWords', html => {
+    const words = html.replace(/<[^>]*>/g, ' ').toLowerCase().normalize('NFD')
+      .replace(/\p{M}/gu, '').match(/[\p{L}\p{N}]+/gu);
+    return [...new Set(words)].join(' ');
+  });
   config.addFilter('youtubeVideoId', youtubeVideoId);
   config.addFilter('displayDate', value => {
     if (!value) return '';

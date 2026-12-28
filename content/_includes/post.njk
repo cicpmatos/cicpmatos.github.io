@@ -2,8 +2,13 @@
 layout: base.njk
 ---
 <section class="v2-hero"><div class="container">
+  {% if category == 'Pessoal' %}
+  <a href="/alem-dos-dados/" class="back-link">← Além dos dados</a>
+  <p class="section-label">{{ personal_section or category }}{% if genre %} · {{ genre }}{% endif %}</p>
+  {% else %}
   <a href="/artigos/" class="back-link">← Todos os artigos</a>
   <p class="section-label">{{ category }}</p>
+  {% endif %}
   <h1>{{ title }}<span>.</span></h1>
   <p class="v2-lede">{{ description }}</p>
   {% if date %}<p class="v2-note post-date"><time datetime="{{ date | isoDate }}">{{ date | displayDate }}</time></p>{% endif %}

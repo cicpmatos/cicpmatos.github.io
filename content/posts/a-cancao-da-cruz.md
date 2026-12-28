@@ -4,6 +4,8 @@ description: Poema
 date: 2026-12-28
 slug: a-cancao-da-cruz
 category: Pessoal
+personal_section: Teologia
+genre: Poema
 ---
 
 Escrevi esse poema por causa da frase dita pelo Reverendo Sérgio Lima no dia 05 de março de 2019 no último dia do acampamento de carnaval da Igreja Presbiteriana de Santo Amaro. A frase utilizada para iniciar seu sermão sobre a Consumação foi: "A morte de Jesus produziu uma canção".

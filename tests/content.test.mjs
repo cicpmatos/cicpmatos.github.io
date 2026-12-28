@@ -51,3 +51,13 @@ test('artigos aceitam vídeo opcional e recusam links inválidos', () => {
   assert.throws(() => parsePost(post('youtube_url: https://youtu.be/curto\n')));
   assert.throws(() => parsePost(post('youtube_url: https://example.com/AbCdEfGhI_1\n')));
 });
+
+test('seção e gênero são opcionais e validados no catálogo pessoal', () => {
+  const personal = extra => parsePost(post(extra).replace('category: Python', 'category: Pessoal'));
+  assert.equal(personal('').data.genre, undefined);
+  const { data } = personal('personal_section: Teologia\ngenre: Poema\n');
+  assert.equal(data.personal_section, 'Teologia');
+  assert.equal(data.genre, 'Poema');
+  assert.throws(() => personal('personal_section: Inexistente\n'), /seção pessoal/);
+  assert.throws(() => personal('genre: Desconhecido\n'), /gênero pessoal/);
+});

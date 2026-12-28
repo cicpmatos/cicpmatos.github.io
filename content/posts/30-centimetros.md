@@ -4,6 +4,8 @@ description: Poema
 date: 2026-12-28
 slug: 30-centimetros
 category: Pessoal
+personal_section: Teologia
+genre: Poema
 ---
 
 [Justificação](https://static.wixstatic.com/media/6058f0_1e37aa7ec33946c6b40a9c039589ef35~mv2.jpg/v1/fill/w_350,h_195,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/6058f0_1e37aa7ec33946c6b40a9c039589ef35~mv2.jpg)

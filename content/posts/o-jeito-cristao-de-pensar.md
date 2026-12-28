@@ -4,6 +4,8 @@ description: 'Colossenses 2.8-9'
 date: 2026-12-28
 slug: o-jeito-cristao-de-pensar
 category: Pessoal
+personal_section: Teologia
+genre: Reflexão
 image: /assets/uploads/o-jeito-cristao-de-pensar.webp
 image_alt: Óculos de armação escura mostram as luzes da cidade em foco pelas lentes, com a paisagem desfocada ao fundo.
 ---

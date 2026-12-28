@@ -4,6 +4,8 @@ description: Poema
 date: 2026-12-28
 slug: as-dimensoes-do-saber-de-deus
 category: Pessoal
+personal_section: Teologia
+genre: Poema
 ---
 
 [Ver imagem](https://static.wixstatic.com/media/6058f0_7675fcb99b4243df89b64120d580e95a~mv2.png/v1/fill/w_350,h_233,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/6058f0_7675fcb99b4243df89b64120d580e95a~mv2.png)

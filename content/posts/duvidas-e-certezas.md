@@ -4,6 +4,8 @@ description: Poema
 date: 2026-12-28
 slug: duvidas-e-certezas
 category: Pessoal
+personal_section: Teologia
+genre: Poema
 image: /assets/uploads/duvidas-e-certezas.webp
 image_alt: Pingente em forma de âncora suspenso por um cordão, com o mar e a praia ao fundo.
 ---

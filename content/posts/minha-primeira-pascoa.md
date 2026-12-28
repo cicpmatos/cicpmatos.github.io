@@ -4,6 +4,8 @@ description: Poema
 date: 2026-12-28
 slug: minha-primeira-pascoa
 category: Pessoal
+personal_section: Teologia
+genre: Poema
 image: /assets/uploads/minha-primeira-pascoa.webp
 image_alt: Porta de madeira em uma parede de pedras, com marcas vermelhas na parte superior e nas laterais.
 ---

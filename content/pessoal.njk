@@ -4,24 +4,101 @@ permalink: /alem-dos-dados/index.html
 title: Além dos dados
 description: Nem tudo que considero importante cabe em um currículo. Aqui também há espaço para o que leio, penso e pratico.
 ---
-<section class="v2-hero"><div class="container"><a href="/" class="back-link">← Voltar ao início</a><p class="section-label">INTERESSES E REFLEXÕES</p><h1>Além dos dados<span>.</span></h1><p class="v2-lede">{{ description }}</p></div></section>
-<section class="section"><div class="container"><div class="v2-grid">
-<article class="v2-card" id="teologia"><span class="v2-kicker">FÉ E ESTUDOS</span><h2>Teologia</h2><p>Espaço dedicado a leituras, estudos bíblicos e reflexões teológicas.</p><div class="v2-label-list"><span>Leituras</span><span>Reflexões</span></div>
-  <div class="v2-links">
-    <a href="/artigos/a-cancao-da-cruz.html">A canção da Cruz →</a>
-    <a href="/artigos/o-lirio-do-campo.html">O Lírio do Campo →</a>
-    <a href="/artigos/30-centimetros.html">30 Centímetros →</a>
-    <a href="/artigos/as-dimensoes-do-saber-de-deus.html">As dimensões do saber de Deus →</a>
-    <a href="/artigos/minha-primeira-pascoa.html">Minha primeira páscoa →</a>
-    <a href="/artigos/duvidas-e-certezas.html">Dúvidas e Certezas →</a>
-    <a href="/artigos/o-jeito-cristao-de-pensar.html">O Jeito Cristão de Pensar →</a>
-    <a href="/artigos/foi-ali-que-te-vi-pela-primeira-vez.html">Foi ali que te vi pela primeira vez →</a>
-    <a href="/artigos/o-dado-mais-misterioso-de-toda-a-realidade.html">O dado mais misterioso de toda a realidade →</a>
-    <a href="/artigos/o-cristo.html">O Cristo →</a>
-    <a href="/artigos/o-coracao-tempestuoso.html">O coração tempestuoso →</a>
+<section class="v2-hero personal-hero">
+  <div class="container">
+    <a href="/" class="back-link">← Voltar ao início</a>
+    <p class="section-label">INTERESSES E REFLEXÕES</p>
+    <h1>Além dos dados<span>.</span></h1>
+    <p class="v2-lede">{{ description }}</p>
   </div>
-</article>
-<article class="v2-card"><span class="v2-kicker">ESTRATÉGIA E APRENDIZADO</span><h2>Xadrez</h2><p>Além de um hobby, o xadrez se tornou um projeto de dados: analiso minhas partidas, minha evolução e as características dos adversários.</p><div class="v2-links"><a href="/projetos/analise-xadrez.html">Explorar o dashboard de xadrez →</a><a href="/artigos/integracao-apis-xadrez.html">Ler o estudo de APIs →</a></div></article>
-<article class="v2-card"><span class="v2-kicker">CURIOSIDADE</span><h2>Livros e ideias</h2><p>Espaço para reunir leituras e outros assuntos que despertam meu interesse, sem a obrigação de transformá-los em conteúdo profissional.</p></article>
-</div></div></section>
-{% if collections.personal.length %}<section class="section"><div class="container"><div class="v2-section-heading"><h2>Textos pessoais</h2></div>{% set entries = collections.personal %}{% include 'cards.njk' %}</div></section>{% endif %}
+</section>
+<div class="container reading-layout">
+  <section id="teologia" data-archive aria-labelledby="archive-title">
+    <div class="reading-heading">
+      <h2 id="archive-title">{{ collections.personal | archiveTitle }}</h2>
+      <select hidden data-section aria-label="Filtrar por assunto">
+        <option value="">Todos os assuntos</option>
+      </select>
+    </div>
+    <div class="reading-tools" hidden data-tools>
+      <div class="reading-search">
+        <label>
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" aria-label="Buscar por título ou trecho" placeholder="Buscar por título ou trecho" autocomplete="off">
+        </label>
+        <select data-order aria-label="Ordenar textos">
+          <option value="recentes">Mais recentes</option>
+          <option value="antigos">Mais antigos</option>
+          <option value="titulo">Título de A a Z</option>
+        </select>
+      </div>
+      <div class="reading-genres" role="group" aria-label="Filtrar por gênero">
+        {% for key, label in [ ['', 'Todos'], ['Poema', 'Poemas'], ['Reflexão', 'Reflexões'] ] %}
+        <button type="button" data-genre="{{ key }}" aria-pressed="false">{{ label }} <span class="topic-count"></span></button>
+        {% endfor %}
+      </div>
+    </div>
+    <ul class="reading-list">
+      {% for post in collections.personal %}
+      <li data-section-name="{{ post.data.personal_section or 'Outros' }}" data-kind="{{ post.data.genre }}"
+          data-words="{{ post.templateContent | searchWords }}" data-summary="{{ post.data.description }}">
+        <a href="{{ post.url }}">
+          {% if post.data.image %}
+          <img loading="lazy" width="76" height="76" src="{{ post.data.image }}" alt="">
+          {% else %}
+          <span class="reading-art" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              {% if post.data.youtube_url %}
+              <path d="M9 18V5l12-3v13M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/>
+              {% else %}
+              <path d="M20 4a5.6 5.6 0 0 0-8 0L5 11l-1 9 9-1 7-7a5.6 5.6 0 0 0 0-8ZM2 22 16 8m-6 6h8"/>
+              {% endif %}
+            </svg>
+          </span>
+          {% endif %}
+          <div class="reading-copy">
+            <div class="reading-meta">
+              <span class="v2-kicker">{{ post.data.genre or 'Texto' }}{% if post.data.youtube_url %} e música{% endif %}</span>
+              {% if post.data.date %}<time datetime="{{ post.data.date | isoDate }}">{{ post.data.date | displayDate }}</time>{% endif %}
+            </div>
+            <h3>{{ post.data.title }}</h3>
+          </div>
+          <span class="reading-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    <div class="reading-empty" hidden>
+      <p>Nenhum texto encontrado. Tente outra palavra ou remova os filtros.</p>
+      <button type="button" data-clear>Limpar filtros</button>
+    </div>
+    <div class="reading-footer" hidden>
+      <span role="status" aria-live="polite" aria-atomic="true"></span>
+      <nav aria-label="Páginas de textos">
+        <button type="button" data-prev>← Anterior</button>
+        <button type="button" data-next>Próxima →</button>
+      </nav>
+    </div>
+  </section>
+  <aside class="reading-aside" aria-label="Outros interesses">
+    <article class="v2-card" id="xadrez">
+      <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 21h15l-1-3H6zM7 18c0-4 5-4 5-9L6 13l-3-3 6-6V2l4 2c5 1 6 6 5 14M9 7h.2"/>
+      </svg>
+      <h2>Xadrez</h2>
+      <p>Além de um hobby, o xadrez se tornou um projeto de dados: analiso minhas partidas, minha evolução e as características dos adversários.</p>
+      <div class="v2-links">
+        <a href="/projetos/analise-xadrez.html">Explorar o dashboard de xadrez →</a>
+        <a href="/artigos/integracao-apis-xadrez.html">Ler o estudo de APIs →</a>
+      </div>
+    </article>
+    <article class="v2-card">
+      <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+        <path d="M12 6C9 4 6 4 2 4v15q6-1 10 1 4-2 10-1V4c-4 0-7 0-10 2Zm0 0v14"/>
+      </svg>
+      <h2>Livros e ideias</h2>
+      <p>Espaço para reunir leituras e outros assuntos que despertam meu interesse, sem a obrigação de transformá-los em conteúdo profissional.</p>
+    </article>
+  </aside>
+</div>
+<script type="module" src="/assets/reading.js"></script>

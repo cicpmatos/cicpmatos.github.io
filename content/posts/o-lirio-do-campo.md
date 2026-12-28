@@ -4,6 +4,8 @@ description: Poema
 date: 2026-12-28
 slug: o-lirio-do-campo
 category: Pessoal
+personal_section: Teologia
+genre: Poema
 image: /assets/uploads/o-lirio-do-campo.webp
 image_alt: Lírio branco de centro amarelo entre folhas verdes, com montanhas e céu azul ao fundo.
 ---

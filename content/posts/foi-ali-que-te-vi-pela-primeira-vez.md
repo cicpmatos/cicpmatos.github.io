@@ -3,6 +3,8 @@ title: Foi ali que te vi pela primeira vez
 description: Jacó parou para descansar no meio de uma fuga e ali encontrou o Senhor. Você se lembra de onde “viu” Deus pela primeira vez?
 slug: foi-ali-que-te-vi-pela-primeira-vez
 category: Pessoal
+personal_section: Teologia
+genre: Reflexão
 date: 2026-12-28
 image: /assets/uploads/foi-ali-que-te-vi-pela-primeira-vez.webp
 image_alt: Pintura de Jacó dormindo ao pé de uma árvore, com a cabeça apoiada numa pedra, sob uma luz que desce do céu.

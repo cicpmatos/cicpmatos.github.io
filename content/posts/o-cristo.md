@@ -4,6 +4,8 @@ description: Poema e música sobre 1 Timóteo 3.16
 date: 2018-10-31
 slug: o-cristo
 category: Pessoal
+personal_section: Teologia
+genre: Poema
 youtube_url: https://www.youtube.com/watch?v=TpvcDcxAh6E
 ---
 

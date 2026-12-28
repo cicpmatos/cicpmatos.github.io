@@ -3,6 +3,8 @@ title: O dado mais misterioso de toda a realidade
 description: Uma reflexão de Natal sobre a encarnação de Jesus Cristo e as perguntas que me levam à adoração.
 slug: o-dado-mais-misterioso-de-toda-a-realidade
 category: Pessoal
+personal_section: Teologia
+genre: Reflexão
 date: 2026-12-25
 ---
 

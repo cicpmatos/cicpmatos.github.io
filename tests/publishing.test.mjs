@@ -18,6 +18,11 @@ test('um novo Markdown vira post, índices e sitemap; conteúdo perigoso bloquei
     const build = () => spawnSync(process.execPath, ['scripts/build.mjs'], { cwd: fixture, env: { ...process.env, CMS_AUTH_ORIGIN: '' }, encoding: 'utf8' });
     let result = build();
     assert.equal(result.status, 0, result.stdout + result.stderr);
+    const archive = await readFile(join(fixture, '_site/alem-dos-dados/index.html'), 'utf8');
+    assert.equal(archive.split('href="/artigos/nota-pessoal.html"').length - 1, 1);
+    assert.match(archive, /data-section-name="Outros"/);
+    assert.match(archive, /data-words="texto [^"]*\bola\b/);
+    assert.ok(!archive.includes('<img src=x'));
     const post = await readFile(join(fixture, '_site/artigos/nota-pessoal.html'), 'utf8');
     assert.match(post, /Texto \{\{ 7 \* 7 \}\}/);
     assert.ok(!post.includes('<img src=x'));

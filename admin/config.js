@@ -66,6 +66,16 @@ export function createCmsConfig(authOrigin) {
             options: ["Python", "PostgreSQL", "Power BI", "Engenharia de Dados", "Pessoal"],
           },
           {
+            label: "Seção em Além dos dados", name: "personal_section", widget: "select",
+            options: ["Teologia", "Livros e ideias", "Xadrez"], required: false,
+            hint: "Para textos do tema Pessoal. Se deixar em branco, o texto aparece em Outros.",
+          },
+          {
+            label: "Gênero do texto pessoal", name: "genre", widget: "select",
+            options: ["Poema", "Reflexão"], required: false,
+            hint: "Escolha o filtro do texto em Além dos dados, se aplicável.",
+          },
+          {
             label: "Data do post",
             name: "date",
             widget: "datetime",

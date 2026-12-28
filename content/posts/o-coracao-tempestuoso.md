@@ -4,6 +4,8 @@ description: 'Mateus 7:24,25'
 date: 2018-04-02
 slug: o-coracao-tempestuoso
 category: Pessoal
+personal_section: Teologia
+genre: Reflexão
 image: /assets/uploads/o-coracao-tempestuoso.webp
 image_alt: Pintura de um barco a vela cercado por ondas altas durante uma tempestade, com os discípulos a bordo.
 ---
