@@ -4,7 +4,7 @@ permalink: /alem-dos-dados/index.html
 title: Além dos dados
 description: Nem tudo que considero importante cabe em um currículo. Aqui também há espaço para o que leio, penso e pratico.
 ---
-<section class="v2-hero personal-hero">
+<section class="v2-hero">
   <div class="container">
     <a href="/" class="back-link">← Voltar ao início</a>
     <p class="section-label">INTERESSES E REFLEXÕES</p>
@@ -12,33 +12,33 @@ description: Nem tudo que considero importante cabe em um currículo. Aqui tamb�
     <p class="v2-lede">{{ description }}</p>
   </div>
 </section>
-<div class="container reading-layout">
-  <section id="teologia" data-archive aria-labelledby="archive-title">
-    <div class="reading-heading">
-      <h2 id="archive-title">{{ collections.personal | archiveTitle }}</h2>
+<div class="container v2-grid personal-grid">
+  <section class="v2-card archive-panel" id="teologia" data-archive aria-labelledby="archive-title">
+    <div class="archive-heading">
+      {% set archiveTitle = collections.personal | archiveTitle %}
+      <span class="v2-kicker">{% if archiveTitle == 'Teologia' %}FÉ E ESTUDOS{% else %}LEITURAS E REFLEXÕES{% endif %}</span>
+      <h2 id="archive-title">{{ archiveTitle }}</h2>
+    </div>
+    <div class="topic-options" role="group" aria-label="Filtrar por gênero" hidden data-tools>
+      {% for key, label in [ ['', 'Todos'], ['Poema', 'Poemas'], ['Reflexão', 'Reflexões'] ] %}
+      <button class="topic-button" type="button" data-genre="{{ key }}" aria-pressed="false">{{ label }} <span class="topic-count"></span></button>
+      {% endfor %}
+    </div>
+    <div class="archive-search">
+      <label>
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" aria-label="Buscar por título ou trecho" placeholder="Buscar título ou trecho" autocomplete="off">
+      </label>
       <select hidden data-section aria-label="Filtrar por assunto">
         <option value="">Todos os assuntos</option>
       </select>
+      <select data-order aria-label="Ordenar textos">
+        <option value="recentes">Mais recentes</option>
+        <option value="antigos">Mais antigos</option>
+        <option value="titulo">Título de A a Z</option>
+      </select>
     </div>
-    <div class="reading-tools" hidden data-tools>
-      <div class="reading-search">
-        <label>
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-          <input type="search" aria-label="Buscar por título ou trecho" placeholder="Buscar por título ou trecho" autocomplete="off">
-        </label>
-        <select data-order aria-label="Ordenar textos">
-          <option value="recentes">Mais recentes</option>
-          <option value="antigos">Mais antigos</option>
-          <option value="titulo">Título de A a Z</option>
-        </select>
-      </div>
-      <div class="reading-genres" role="group" aria-label="Filtrar por gênero">
-        {% for key, label in [ ['', 'Todos'], ['Poema', 'Poemas'], ['Reflexão', 'Reflexões'] ] %}
-        <button type="button" data-genre="{{ key }}" aria-pressed="false">{{ label }} <span class="topic-count"></span></button>
-        {% endfor %}
-      </div>
-    </div>
-    <ul class="reading-list">
+    <ul class="reading-list" role="list">
       {% for post in collections.personal %}
       <li data-section-name="{{ post.data.personal_section or 'Outros' }}" data-kind="{{ post.data.genre }}"
           data-words="{{ post.templateContent | searchWords }}" data-summary="{{ post.data.description }}">
@@ -63,7 +63,7 @@ description: Nem tudo que considero importante cabe em um currículo. Aqui tamb�
             </div>
             <h3>{{ post.data.title }}</h3>
           </div>
-          <span class="reading-arrow" aria-hidden="true">→</span>
+          <svg class="archive-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
         </a>
       </li>
       {% endfor %}
@@ -72,7 +72,7 @@ description: Nem tudo que considero importante cabe em um currículo. Aqui tamb�
       <p>Nenhum texto encontrado. Tente outra palavra ou remova os filtros.</p>
       <button type="button" data-clear>Limpar filtros</button>
     </div>
-    <div class="reading-footer" hidden>
+    <div class="reading-footer v2-note" hidden>
       <span role="status" aria-live="polite" aria-atomic="true"></span>
       <nav aria-label="Páginas de textos">
         <button type="button" data-prev>← Anterior</button>
@@ -80,11 +80,9 @@ description: Nem tudo que considero importante cabe em um currículo. Aqui tamb�
       </nav>
     </div>
   </section>
-  <aside class="reading-aside" aria-label="Outros interesses">
+  <aside class="personal-aside" aria-label="Outros interesses">
     <article class="v2-card" id="xadrez">
-      <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M5 21h15l-1-3H6zM7 18c0-4 5-4 5-9L6 13l-3-3 6-6V2l4 2c5 1 6 6 5 14M9 7h.2"/>
-      </svg>
+      <span class="v2-kicker">ESTRATÉGIA E APRENDIZADO</span>
       <h2>Xadrez</h2>
       <p>Além de um hobby, o xadrez se tornou um projeto de dados: analiso minhas partidas, minha evolução e as características dos adversários.</p>
       <div class="v2-links">
@@ -93,9 +91,7 @@ description: Nem tudo que considero importante cabe em um currículo. Aqui tamb�
       </div>
     </article>
     <article class="v2-card">
-      <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
-        <path d="M12 6C9 4 6 4 2 4v15q6-1 10 1 4-2 10-1V4c-4 0-7 0-10 2Zm0 0v14"/>
-      </svg>
+      <span class="v2-kicker">CURIOSIDADE</span>
       <h2>Livros e ideias</h2>
       <p>Espaço para reunir leituras e outros assuntos que despertam meu interesse, sem a obrigação de transformá-los em conteúdo profissional.</p>
     </article>

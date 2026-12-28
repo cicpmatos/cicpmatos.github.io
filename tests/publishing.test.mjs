@@ -23,7 +23,11 @@ test('um novo Markdown vira post, índices e sitemap; conteúdo perigoso bloquei
     assert.match(archive, /data-section-name="Outros"/);
     assert.match(archive, /data-words="texto [^"]*\bola\b/);
     assert.ok(!archive.includes('<img src=x'));
+    // O layout do catálogo deve acompanhar o HTML mesmo com o CSS geral em cache.
+    assert.match(archive, /<head>[\s\S]*<style>[\s\S]*\.archive-panel\s*\{[\s\S]*<\/style>[\s\S]*<\/head>/);
+    assert.match(archive, /class="topic-button"[^>]*data-genre=/);
     const post = await readFile(join(fixture, '_site/artigos/nota-pessoal.html'), 'utf8');
+    assert.ok(!post.includes('.archive-panel'));
     assert.match(post, /Texto \{\{ 7 \* 7 \}\}/);
     assert.ok(!post.includes('<img src=x'));
     assert.ok(!post.includes('<script>alert'));
