@@ -11,6 +11,15 @@ layout: base.njk
 <section class="section"><div class="container"><article class="v2-article">
   {% if image %}<figure class="post-cover"><img src="{{ image }}" alt="{{ image_alt }}"></figure>{% endif %}
   {{ content | safe }}
+  {% if youtube_url %}
+  <section aria-label="Vídeo do artigo">
+    <h2>Vídeo</h2>
+    {% set videoId = youtube_url | youtubeVideoId %}
+    {% set videoTitle = title %}
+    {% include 'video-player.njk' %}
+    <p class="video-external"><a href="https://www.youtube.com/watch?v={{ videoId }}" target="_blank" rel="noopener noreferrer">Assistir no YouTube ↗</a></p>
+  </section>
+  {% endif %}
   {% if repository or links.length %}
   <aside class="v2-highlight" aria-label="Materiais de apoio"><h2>Materiais de apoio</h2><ul>
     {% if repository %}<li><a href="{{ repository }}" target="_blank" rel="noopener noreferrer">Ver repositório no GitHub</a></li>{% endif %}

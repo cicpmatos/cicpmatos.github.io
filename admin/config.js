@@ -93,6 +93,13 @@ export function createCmsConfig(authOrigin) {
             hint: "Descreva a informação visual para quem usa leitor de tela. Preencha quando incluir uma capa.",
           },
           {
+            label: "Vídeo do YouTube",
+            name: "youtube_url",
+            widget: "string",
+            required: false,
+            hint: "Opcional. Cole o link do vídeo para exibir o player no fim do artigo.",
+          },
+          {
             label: "Repositório do exemplo",
             name: "repository",
             widget: "string",

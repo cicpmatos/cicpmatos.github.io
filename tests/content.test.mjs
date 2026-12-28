@@ -44,3 +44,10 @@ test('arquivos ativos ou imagens renomeadas não podem ser publicados nos upload
   assert.equal(validRaster('vetor.svg', Buffer.from('<svg onload="alert(1)"/>')), false);
   assert.equal(validRaster('capa.png', Buffer.from([137,80,78,71,13,10,26,10])), true);
 });
+test('artigos aceitam vídeo opcional e recusam links inválidos', () => {
+  const url = 'https://youtu.be/AbCdEfGhI_1';
+  assert.equal(parsePost(post('youtube_url: ' + url + '\n')).data.youtube_url, url);
+  assert.doesNotThrow(() => parsePost(post('youtube_url: ""\n')));
+  assert.throws(() => parsePost(post('youtube_url: https://youtu.be/curto\n')));
+  assert.throws(() => parsePost(post('youtube_url: https://example.com/AbCdEfGhI_1\n')));
+});
