@@ -1216,11 +1216,29 @@ footer {
 }
 
 .footer-container .site-visits {
-    white-space: nowrap;
     font-variant-numeric: tabular-nums;
+}
+
+.footer-container .site-visits::before {
+    content: " · ";
+}
+
+.footer-container .site-visits > span {
+    white-space: nowrap;
 }
 
 .footer-container .site-visits strong {
     color: var(--yellow);
     font-weight: 600;
+}
+
+@media (max-width: 820px) {
+    .footer-container .site-visits:not([hidden]) {
+        display: block;
+        margin-top: 4px;
+    }
+
+    .footer-container .site-visits::before {
+        content: none;
+    }
 }

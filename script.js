@@ -38,7 +38,7 @@
     });
 })();
 
-/* Contador público. Só o total fica no servidor. O navegador guarda a hora da última atividade. */
+/* Contador público. Só os totais do site e de cada página ficam no servidor. */
 (function () {
     if (location.origin !== "https://caiomatos.com.br" && location.origin !== "https://www.caiomatos.com.br") return;
     if (window.top !== window || location.pathname.startsWith("/admin/")) return;
@@ -47,25 +47,42 @@
 
     const endpoint = "https://visitas-caiomatos.nice-elf-9856.chatgpt.site/visitas";
     const key = "cm:visitas:atividade";
+    const pagesKey = "cm:visitas:paginas";
     const inactivity = 30 * 60 * 1000;
+    // Filtros, buscas e âncoras não fazem parte do endereço da página.
+    const page = location.pathname.replace(/\/index\.html$/, "/")
+        .replace(/^\/([a-z0-9-]+)$/, "/$1/")
+        .replace(/^\/(artigos|videos|cases|projetos)\/([a-z0-9-]+)$/, "/$1/$2.html");
+    const url = endpoint + "?pagina=" + encodeURIComponent(page);
     const counter = document.createElement("span");
     counter.className = "site-visits";
-    counter.title = "Visitas ao site desde a ativação do contador. Uma nova sessão começa após 30 minutos de inatividade.";
-    const value = document.createElement("strong");
-    counter.append(" · ", value);
+    counter.title = "Uma visita por sessão ao site e a cada página. Uma nova sessão começa após 30 minutos de inatividade.";
     counter.hidden = true;
-    footer.append(counter);
+    footer.append(" ", counter);
 
-    // Prefere o registro compartilhado entre abas. Sem armazenamento, apenas consulta.
+    function countLabel(number, label) {
+        const item = document.createElement("span");
+        const value = document.createElement("strong");
+        value.textContent = number.toLocaleString("pt-BR");
+        item.append(value, label);
+        return item;
+    }
+
+    // O horário da sessão continua compatível com o contador original.
+    // As abas compartilham o conjunto de páginas, reiniciado em cada nova sessão.
     function touch() {
         const now = Date.now();
         for (const name of ["localStorage", "sessionStorage"]) {
             try {
                 const storage = window[name];
                 const last = Number(storage.getItem(key));
+                const fresh = !last || last > now || now - last >= inactivity;
+                const previous = fresh ? "" : storage.getItem(pagesKey) || "";
+                const newPage = !previous.split(" ").includes(page);
+                if (newPage) storage.setItem(pagesKey, previous ? previous + " " + page : page);
                 storage.setItem(key, String(now));
-                return { storage, now, fresh: !last || last > now || now - last >= inactivity };
-            } catch { /* O navegador pode bloquear o armazenamento. */ }
+                return { storage, now, fresh, newPage, previous };
+            } catch { /* Sem armazenamento, apenas consulta os totais. */ }
         }
         return null;
     }
@@ -73,12 +90,12 @@
     async function refresh(readTotal) {
         if (document.visibilityState !== "visible") return;
         const visit = touch();
-        if (!visit?.fresh && !readTotal) return;
+        if (!visit?.newPage && !readTotal) return;
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 8000);
         try {
-            const response = await fetch(endpoint, {
-                method: visit?.fresh ? "POST" : "GET",
+            const response = await fetch(visit?.fresh ? url + "&sessao=1" : url, {
+                method: visit?.newPage ? "POST" : "GET",
                 credentials: "omit",
                 referrerPolicy: "no-referrer",
                 cache: "no-store",
@@ -86,13 +103,20 @@
                 signal: controller.signal
             });
             if (!response.ok) throw new Error();
-            const { total } = await response.json();
-            if (!Number.isSafeInteger(total) || total < 1) throw new Error();
-            value.textContent = total.toLocaleString("pt-BR") + (total === 1 ? " visita" : " visitas");
+            const { total, pagina } = await response.json();
+            if (![total, pagina].every(n => Number.isSafeInteger(n) && n >= 0)) throw new Error();
+            counter.replaceChildren(
+                countLabel(total, total === 1 ? " visita no site" : " visitas no site"),
+                " · ",
+                countLabel(pagina, " nesta página")
+            );
             counter.hidden = false;
         } catch {
-            // Uma falha na primeira leitura não deve bloquear a próxima tentativa.
-            if (visit?.fresh && visit.storage.getItem(key) === String(visit.now)) visit.storage.removeItem(key);
+            // Restaura a marcação anterior sem perder outras páginas já contabilizadas.
+            if (visit?.newPage && visit.storage.getItem(key) === String(visit.now)) {
+                visit.storage.setItem(pagesKey, visit.previous);
+                if (visit.fresh) visit.storage.removeItem(key);
+            }
         } finally {
             clearTimeout(timer);
         }

@@ -16,7 +16,8 @@ function fixture() {
     removeItem: key => records.delete(key)
   };
   let total = 0;
-  const site = { requests, tick: ms => { now += ms; }, fails: false };
+  const pages = new Map();
+  const site = { requests, records, pages, tick: ms => { now += ms; }, fails: false };
   site.open = ({ hidden = false, disabled = false, path = '/', host = origin } = {}) => {
     const listeners = {};
     const window = {
@@ -24,21 +25,30 @@ function fixture() {
       localStorage: disabled ? undefined : storage,
     };
     window.top = window;
-    const footer = { querySelector: () => null, append: node => { footer.counter = node; } };
+    const footer = { querySelector: () => null, append: (...nodes) => { footer.counter = nodes.at(-1); } };
     const document = {
       visibilityState: hidden ? 'hidden' : 'visible',
       addEventListener: window.addEventListener,
       getElementById: () => null,
       querySelector: name => name.includes('footer') ? footer : null,
-      createElement: () => ({ append(_, child) { this.value = child; } })
+      createElement: () => ({
+        append(...items) { this.textContent = items.map(item => item.textContent ?? item).join(''); },
+        replaceChildren(...items) { this.append(...items); }
+      })
     };
     const fetch = async (url, options) => {
       requests.push({ url, ...options });
       if (site.fails) throw new Error('offline');
-      if (options.method === 'POST') total++;
-      return { ok: true, json: async () => ({total}) };
+      const query = new URL(url).searchParams;
+      const page = query.get('pagina');
+      if (options.method === 'POST') {
+        if (query.get('sessao') === '1') total++;
+        pages.set(page, (pages.get(page) || 0) + 1);
+      }
+      const result = { total, pagina: pages.get(page) || 0 };
+      return { ok: true, json: async () => result };
     };
-    vm.runInNewContext(source, { document, window, location: { origin: host, pathname: path },
+    vm.runInNewContext(source, { document, window, location: new URL(path, host),
       navigator: {}, Date: { now: () => now }, fetch, AbortController, setTimeout, clearTimeout });
     return { footer, listeners, document };
   };
@@ -51,8 +61,8 @@ test('uma sessão entre páginas e abas, renovada por atividade e expirada após
   const a = site.open();
   const b = site.open({path:'/artigos/exemplo.html'});
   await settle();
-  assert.equal(a.footer.counter.value.textContent, '1 visita');
-  assert.equal(b.footer.counter.value.textContent, '1 visita');
+  assert.equal(a.footer.counter.textContent, '1 visita no site · 1 nesta página');
+  assert.equal(b.footer.counter.textContent, '1 visita no site · 1 nesta página');
   site.tick(25 * 60000);
   b.listeners.scroll();
   site.tick(10 * 60000);
@@ -60,8 +70,8 @@ test('uma sessão entre páginas e abas, renovada por atividade e expirada após
   site.tick(30 * 60000);
   const c = site.open();
   await settle();
-  assert.equal(c.footer.counter.value.textContent, '2 visitas');
-  assert.deepEqual(site.requests.map(r=>r.method), ['POST','GET','GET','POST']);
+  assert.equal(c.footer.counter.textContent, '2 visitas no site · 2 nesta página');
+  assert.deepEqual(site.requests.map(r=>r.method), ['POST','POST','GET','POST']);
   assert.ok(site.requests.every(r => !r.body && r.credentials === 'omit' && r.referrerPolicy === 'no-referrer'));
 });
 
@@ -87,5 +97,58 @@ test('falha não exibe número inventado e permite retomar a contagem', async ()
   site.fails = false;
   const second = site.open();
   await settle();
-  assert.equal(second.footer.counter.value.textContent,'1 visita');
+  assert.equal(second.footer.counter.textContent, '1 visita no site · 1 nesta página');
+});
+
+test('outra página tem seu próprio total sem somar outra sessão no site', async () => {
+  const site = fixture();
+  site.open();
+  site.open({path:'/artigos/um-texto.html'});
+  site.open({path:'/artigos/um-texto.html'});
+  site.tick(31 * 60000);
+  const home = site.open({path:'/index.html'});
+  const other = site.open({path:'/cases/exemplo.html'});
+  const again = site.open({path:'/cases/exemplo'});
+  await settle();
+  assert.equal(home.footer.counter.textContent, '2 visitas no site · 2 nesta página');
+  assert.equal(other.footer.counter.textContent, '2 visitas no site · 1 nesta página');
+  assert.equal(again.footer.counter.textContent, other.footer.counter.textContent);
+  assert.equal(site.pages.get('/artigos/um-texto.html'), 1);
+  assert.deepEqual(site.requests.map(r=>r.method), ['POST','POST','GET','POST','POST','GET']);
+});
+
+test('a busca, os filtros e as âncoras não saem do navegador nem alteram o contador', async () => {
+  const site = fixture();
+  for (const path of ['/alem-dos-dados/?busca=privado', '/alem-dos-dados/index.html#abc', '/alem-dos-dados?tipo=Poema']) {
+    site.open({path});
+  }
+  await settle();
+  assert.equal(site.pages.size, 1);
+  assert.equal(site.pages.get('/alem-dos-dados/'), 1);
+  assert.ok(site.requests.every(r => !/busca|privado|abc|tipo|Poema/.test(r.url)));
+  assert.deepEqual(site.requests.map(r=>r.method), ['POST','GET','GET']);
+});
+
+test('uma sessão iniciada na versão anterior mantém o total e registra a página', async () => {
+  const site = fixture();
+  site.records.set('cm:visitas:atividade', String(Date.now() - 60000));
+  site.open();
+  await settle();
+  assert.equal(site.pages.get('/'), 1);
+  assert.equal(new URL(site.requests[0].url).searchParams.has('sessao'), false);
+});
+
+test('falha em outra página permite tentar novamente sem duplicar o total geral', async () => {
+  const site = fixture();
+  site.open();
+  await settle();
+  site.fails = true;
+  site.open({path:'/videos/'});
+  await settle();
+  site.fails = false;
+  const retry = site.open({path:'/videos/'});
+  site.open();
+  await settle();
+  assert.equal(retry.footer.counter.textContent, '1 visita no site · 1 nesta página');
+  assert.equal(site.pages.get('/'), 1);
 });
