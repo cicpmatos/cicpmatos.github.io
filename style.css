@@ -1214,3 +1214,13 @@ footer {
     }
 
 }
+
+.footer-container .site-visits {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.footer-container .site-visits strong {
+    color: var(--yellow);
+    font-weight: 600;
+}
