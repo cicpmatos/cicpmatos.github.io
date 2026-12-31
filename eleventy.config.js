@@ -8,7 +8,7 @@ export default function (config) {
   config.on('eleventy.before', validateSources);
   config.setLibrary('md', markdown);
   config.setLibrary('njk', new nunjucks.Environment(new nunjucks.FileSystemLoader('content/_includes'), { autoescape: true }));
-  for (const file of ['index.html', 'style.css', 'site-v2.css', 'script.js', 'CNAME', 'robots.txt', 'assets', 'projetos', 'tecnologias', 'publicacoes', 'admin']) {
+  for (const file of ['index.html', 'style.css', 'site-v2.css', 'script.js', 'CNAME', 'robots.txt', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'assets', 'projetos', 'tecnologias', 'publicacoes', 'admin']) {
     config.addPassthroughCopy({ [file]: file });
   }
   for (const file of readdirSync('node_modules/decap-cms/dist')) {

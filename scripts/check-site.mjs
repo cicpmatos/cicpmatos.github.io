@@ -19,6 +19,10 @@ for (const file of all) {
   assert.ok(!relative(output, file).startsWith('auth/'), 'Serviço de login incluído no site estático.');
   if (!file.endsWith('.html')) continue;
   const html = await readFile(file, 'utf8');
+  const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1] ?? '';
+  for (const icon of ['/favicon.ico', '/favicon.svg', '/apple-touch-icon.png']) {
+    assert.ok(head.includes(`href="${icon}"`), `Ícone ausente em ${relative(output, file)}: ${icon}`);
+  }
   for (const match of html.matchAll(/(?:href|src)=["']([^"']+)["']/g)) {
     const href = match[1];
     if (/^(https?:|mailto:|data:|#|\/\/)/.test(href)) continue;

@@ -32,7 +32,7 @@ test('vídeos Markdown geram players, páginas e sitemap sem alterar artigos; va
   const fixture = await mkdtemp(join(tmpdir(), 'caio-video-publishing-test-'));
   try {
     // The root videos/ page is now generated from content, not copied as static HTML.
-    for (const path of ['content', 'lib', 'scripts', 'admin', 'eleventy.config.js', 'package.json', 'index.html', 'style.css', 'site-v2.css', 'script.js', 'CNAME', 'robots.txt', 'assets', 'projetos', 'tecnologias', 'publicacoes']) {
+    for (const path of ['content', 'lib', 'scripts', 'admin', 'eleventy.config.js', 'package.json', 'index.html', 'style.css', 'site-v2.css', 'script.js', 'CNAME', 'robots.txt', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'assets', 'projetos', 'tecnologias', 'publicacoes']) {
       await cp(join(source, path), join(fixture, path), { recursive: true });
     }
     await symlink(join(source, 'node_modules'), join(fixture, 'node_modules'), 'dir');
